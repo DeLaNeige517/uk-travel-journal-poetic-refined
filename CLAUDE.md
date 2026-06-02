@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 项目概览
+
+**UK Travel Journal · Poetic Refined** — 一个手绘风格的个人旅行游记静态网页，记录 2026 年英国旅行（Brighton → Cheltenham → Cornwall → London）。单文件、零构建、零依赖。
+
+## 快速开始
+
+- **预览**: 直接在浏览器中打开 `index.html`。无需开发服务器，无需构建。
+- **所有代码都在 `index.html` 中**：CSS 写在 `<style>` 内，JS 写在 `<script>` 内。
+
+## 架构
+
+这是一个**单文件静态站点**，包含三层结构：
+
+1. **CSS 自定义属性**（`:root`）— 定义手绘/纸质风格配色（暖色调：`--paper`、`--ink`、`--accent`、`--line` 等）
+2. **数据数组**（在 `<script>` 中）— `maps`、`filters`、`days`、`checks` 驱动所有动态渲染
+3. **渲染函数** — `renderFilters()`、`renderMaps()`、`renderDays()`、`renderChecks()` 从数据数组生成 HTML
+
+### 主要板块（HTML ID）
+
+| 板块 | ID | 用途 |
+|------|-----|------|
+| 首屏 | `#top` | 落地页头，含总览拍立得卡片 |
+| 概述 | `#overview` | 4 列信息卡片，解释游记设计理念 |
+| 地图画廊 | `#maps` | 可筛选的 6 张手绘地图卡片网格 |
+| 精选 | (无) |  Cornwall 精选章节 |
+| 旅行章节 | `#itinerary` | 按日期划分的旅行章节，侧边栏标签切换 |
+| 书签 | `#checklist` | 旅前书签（状态存在 localStorage 中） |
+| 边注 | `#notes` | 4 张旅行提示卡片 |
+| 灯箱 | `#lightbox` | 全屏地图查看器，支持左右切换 |
+
+### 响应式断点
+
+- **> 1000px**: 桌面端（完整网格布局，侧边标签栏）
+- **720px – 1000px**: 平板（2 列网格，水平滚动标签）
+- **< 720px**: 移动端（单列，标签栏 sticky 置顶，内容重排）
+- **< 420px**: 小屏手机（进一步压缩）
+
+## 静态资源
+
+所有图片在 `assets/maps/` 目录下。每张地图有三个版本：
+- `*.webp` — 卡片/缩略图展示（懒加载）
+- `*-thumb.webp` — 小缩略图
+- `*.png` — 全分辨率（灯箱查看）
+
+地图文件：`overview`、`brighton`、`seven-sisters`、`cotswolds`、`cornwall`、`london`
+
+## 编辑指南
+
+- **新增地图**：在 `maps` 数组中添加条目 + 在 `assets/maps/` 中添加对应图片
+- **新增一天行程**：在 `days` 数组中添加条目（通过 `map` 字段关联 `maps` 中的地图）
+- **新增书签项**：在 `checks` 数组中添加条目
+- **修改样式**：CSS 从上到下组织（变量 → 基础样式 → 各板块 → 媒体查询 → 视觉秩序覆盖层 → 精细化覆盖层）
+- CSS 有多层覆盖块（约 103-564 行），在基础样式之上调整组件节奏和响应式行为
+
+## 约束条件
+
+- 无构建系统、无打包器、无 package.json
+- 所有内容必须保持在 `index.html` 中（或作为静态资源链接）
+- 不依赖任何外部 CDN 或第三方库 — 完全自包含
+- 文件大小很重要：这是一个直接提供的单个 HTML 文件
