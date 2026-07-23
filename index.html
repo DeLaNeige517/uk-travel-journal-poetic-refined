@@ -563,6 +563,102 @@
       .section-head h2{font-size:32px;}
     }
 
+    .route-motion{
+      padding-top:0;
+      padding-bottom:32px;
+    }
+    .route-motion-shell{
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);
+      gap:26px;
+      align-items:center;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:38px;
+      background:rgba(255,255,255,.58);
+      box-shadow:var(--shadow);
+    }
+    .route-motion-media{
+      position:relative;
+      padding:10px;
+      border:1px solid rgba(129,100,63,.2);
+      border-radius:29px;
+      background:#fff9ed;
+      box-shadow:0 14px 34px rgba(57,40,24,.09);
+      overflow:hidden;
+    }
+    .route-motion-video{
+      display:block;
+      width:100%;
+      aspect-ratio:16/9;
+      object-fit:cover;
+      border-radius:21px;
+      background:#eee4d2;
+    }
+    .route-motion-copy{padding:12px 14px 12px 4px;}
+    .route-motion-copy h2{
+      margin:16px 0 12px;
+      font-size:clamp(30px,3.4vw,46px);
+      line-height:1.04;
+      letter-spacing:-.05em;
+    }
+    .route-motion-copy p{
+      max-width:470px;
+      margin:0;
+      color:var(--muted);
+      line-height:1.85;
+    }
+    .route-motion-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      margin-top:22px;
+    }
+    .route-motion-toggle{
+      min-width:144px;
+      border:1px solid var(--ink);
+      border-radius:999px;
+      padding:12px 16px;
+      color:#fff;
+      background:var(--ink);
+      box-shadow:0 10px 24px rgba(0,0,0,.13);
+      cursor:pointer;
+      font-weight:750;
+      transition:transform .2s ease, background .2s ease;
+    }
+    .route-motion-toggle:hover{transform:translateY(-2px);}
+    .route-motion-toggle:focus-visible,
+    .route-motion-cta:focus-visible{
+      outline:3px solid rgba(31,101,114,.58);
+      outline-offset:4px;
+    }
+    .route-motion-status{
+      min-height:20px;
+      margin:13px 0 0;
+      color:#71675a;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    @media (max-width:1000px){
+      .route-motion-shell{grid-template-columns:1fr;}
+      .route-motion-copy{padding:4px 8px 10px;}
+    }
+
+    @media (max-width:720px){
+      .route-motion{padding:0 14px 20px;}
+      .route-motion-shell{gap:17px;padding:10px;border-radius:27px;}
+      .route-motion-media{padding:8px;border-radius:22px;}
+      .route-motion-video{border-radius:16px;}
+      .route-motion-copy{padding:4px 5px 8px;}
+      .route-motion-copy h2{font-size:29px;margin:13px 0 9px;}
+      .route-motion-copy p{font-size:15px;line-height:1.76;}
+      .route-motion-actions{margin-top:18px;}
+      .route-motion-toggle,.route-motion-cta{width:100%;justify-content:center;}
+      .route-motion-status{margin:11px 0 0;font-size:12.5px;}
+    }
+
   </style>
 </head>
 <body>
@@ -592,6 +688,24 @@
       <div class="polaroid"><span class="pin"></span><img src="assets/maps/overview.webp" alt="英格兰与康沃尔旅行总览手绘地图" data-map="overview" class="zoomable" loading="eager"/><div class="stats"><div class="stat"><b>12</b><span>日记页数</span></div><div class="stat"><b>4</b><span>落脚小城</span></div><div class="stat"><b>6</b><span>手绘地图</span></div></div></div>
     </div>
   </header>
+
+  <section class="section route-motion" aria-labelledby="routeMotionTitle">
+    <div class="route-motion-shell">
+      <div class="route-motion-media">
+        <video id="routeMotionVideo" class="route-motion-video" poster="assets/videos/uk-itinerary-map-v1-poster.webp" data-src="assets/videos/uk-itinerary-map-v1.mp4" autoplay playsinline loop preload="none" aria-label="Brighton、Cheltenham、Cornwall 与 London 的动态手绘路线"></video>
+      </div>
+      <div class="route-motion-copy">
+        <span class="eyebrow">✧ Moving route</span>
+        <h2 id="routeMotionTitle">动态路线，沿着红色墨线向西</h2>
+        <p>从 Brighton 的海边出发，经 Cheltenham 与 Cotswolds 的石屋乡间，抵达 Cornwall 的潮汐海岸，最后回到 London 的河畔。让这条真实路线先缓缓展开，再翻进每天的手账页。</p>
+        <div class="route-motion-actions">
+          <button class="route-motion-toggle" id="routeMotionToggle" type="button" aria-label="播放动态路线" aria-pressed="false"><span class="route-motion-toggle-icon" aria-hidden="true">▶</span> <span class="route-motion-toggle-text">播放路线</span></button>
+          <a class="btn secondary route-motion-cta" href="#itinerary">跳至旅行章节 ↓</a>
+        </div>
+        <p class="route-motion-status" id="routeMotionStatus" role="status" aria-live="polite">有声路线 · 等待加载</p>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="overview">
     <div class="section-head"><div><span class="eyebrow">🧭 A journey in soft ink</span><h2>把攻略收进诗意，把路线画成风景</h2><p>网页保留真实路线与时间骨架，却把语言调成旅行手账的节奏：先看一张地图，再读一段小城、海岸、乡村与城市的叙事。实用信息被安放在柔和的注脚里，不打断旅途的想象。</p></div></div>
@@ -687,7 +801,116 @@
     function openLightbox(id){currentMapIndex=maps.findIndex(m=>m.id===id); if(currentMapIndex<0)currentMapIndex=0; const m=maps[currentMapIndex]; qs('#lbTitle').textContent=m.title+' · '+m.subtitle; qs('#lbImg').src=m.full; qs('#lbDownload').href=m.full; qs('#lbDownload').download=m.title+'.png'; qs('#lightbox').classList.add('open'); qs('#lightbox').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';}
     function closeLightbox(){qs('#lightbox').classList.remove('open'); qs('#lightbox').setAttribute('aria-hidden','true'); document.body.style.overflow='';}
     function moveLightbox(delta){currentMapIndex=(currentMapIndex+delta+maps.length)%maps.length; openLightbox(maps[currentMapIndex].id);}
-    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
+    function initRouteMotion(){
+      const video=qs('#routeMotionVideo');
+      const toggle=qs('#routeMotionToggle');
+      const toggleIcon=toggle?.querySelector('.route-motion-toggle-icon');
+      const toggleText=toggle?.querySelector('.route-motion-toggle-text');
+      const status=qs('#routeMotionStatus');
+      if(!video||!toggle||!toggleIcon||!toggleText||!status)return;
+
+      const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+      const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      const dataSaver=Boolean(connection?.saveData)||['slow-2g','2g'].includes(connection?.effectiveType);
+      let loaded=false;
+      let loading=false;
+      let userPaused=false;
+      let autoplayBlocked=false;
+      let inView=false;
+      let pageLoaded=document.readyState==='complete';
+      const canAutoAnimate=()=>!reducedMotion.matches&&!dataSaver;
+      const isPlaying=()=>!video.paused&&!video.ended;
+      const updateState=()=>{
+        if(isPlaying()){
+          toggleIcon.textContent='❚❚';
+          toggleText.textContent='暂停路线';
+          toggle.setAttribute('aria-label','暂停动态路线');
+          toggle.setAttribute('aria-pressed','true');
+          status.textContent='有声循环播放中 · 点击暂停';
+        }else if(loading){
+          toggleIcon.textContent='…';
+          toggleText.textContent='加载路线';
+          toggle.setAttribute('aria-label','正在加载动态路线');
+          toggle.setAttribute('aria-pressed','false');
+          status.textContent='正在加载有声路线…';
+        }else if(!loaded){
+          toggleIcon.textContent='▶';
+          toggleText.textContent='播放路线';
+          toggle.setAttribute('aria-label','播放动态路线');
+          toggle.setAttribute('aria-pressed','false');
+          status.textContent=reducedMotion.matches?'已减少动态效果 · 点按可播放':dataSaver?'已节省流量 · 点按可播放':'有声路线 · 等待加载';
+        }else{
+          toggleIcon.textContent='▶';
+          toggleText.textContent='播放路线';
+          toggle.setAttribute('aria-label','播放动态路线');
+          toggle.setAttribute('aria-pressed','false');
+          status.textContent=autoplayBlocked?'浏览器已阻止自动播放 · 点击开启声音':userPaused?'已暂停 · 点按继续播放':'有声路线已就绪 · 点按播放';
+        }
+      };
+      const loadVideo=()=>{
+        if(loaded||loading)return;
+        loading=true;
+        video.src=video.dataset.src;
+        video.preload='auto';
+        video.load();
+        updateState();
+      };
+      const playVideo=()=>{
+        loadVideo();
+        video.defaultMuted=false;
+        video.muted=false;
+        video.volume=1;
+        const playAttempt=video.play();
+        if(playAttempt)playAttempt.then(()=>{autoplayBlocked=false;updateState();}).catch(()=>{if(!video.error){autoplayBlocked=true;updateState();}});
+      };
+      const autoPlay=()=>{
+        if(canAutoAnimate()&&inView&&!userPaused&&!autoplayBlocked)playVideo();
+      };
+
+      video.addEventListener('loadeddata',()=>{loaded=true;loading=false;autoPlay();updateState();});
+      video.addEventListener('canplay',()=>{loaded=true;loading=false;autoPlay();updateState();});
+      video.addEventListener('play',()=>{autoplayBlocked=false;updateState();});
+      video.addEventListener('pause',updateState);
+      video.addEventListener('error',()=>{loading=false;toggleIcon.textContent='↻';status.textContent='视频暂不可用；仍可查看路线海报';toggleText.textContent='重试播放';toggle.setAttribute('aria-label','重试加载动态路线');});
+      toggle.addEventListener('click',()=>{
+        if(isPlaying()){
+          userPaused=true;
+          video.pause();
+        }else{
+          userPaused=false;
+          autoplayBlocked=false;
+          playVideo();
+        }
+        updateState();
+      });
+
+      const observer=new IntersectionObserver(entries=>{
+        const entry=entries[0];
+        inView=entry.isIntersecting;
+        if(!inView){
+          if(isPlaying())video.pause();
+          return;
+        }
+        if(pageLoaded)autoPlay();
+      },{threshold:.35});
+      observer.observe(video);
+
+      const deferPrime=()=>{
+        if(!canAutoAnimate())return;
+        const prime=()=>{loadVideo();autoPlay();};
+        if('requestIdleCallback' in window)window.requestIdleCallback(prime,{timeout:1500});
+        else window.setTimeout(prime,1500);
+      };
+      if(pageLoaded)deferPrime();
+      else window.addEventListener('load',()=>{pageLoaded=true;deferPrime();},{once:true});
+      reducedMotion.addEventListener?.('change',event=>{
+        if(event.matches&&isPlaying())video.pause();
+        else if(!event.matches)autoPlay();
+        updateState();
+      });
+      updateState();
+    }
+    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
     init();
   </script>
 </body>
