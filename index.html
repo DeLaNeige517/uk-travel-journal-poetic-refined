@@ -659,6 +659,90 @@
       .route-motion-status{margin:11px 0 0;font-size:12.5px;}
     }
 
+    /* 海岸放映：保持手账纸感，同时让视频成为安静的宽银幕页 */
+    .coastal-screenings{padding-top:18px;}
+    .coastal-screenings-shell{
+      display:grid;
+      grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr);
+      gap:20px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:38px;
+      background:rgba(255,255,255,.62);
+      box-shadow:var(--shadow);
+    }
+    .coastal-player-wrap{min-width:0;}
+    .coastal-video-frame{
+      position:relative;
+      overflow:hidden;
+      border:10px solid #24211c;
+      border-radius:26px;
+      background:#11110f;
+      box-shadow:0 16px 34px rgba(28,25,20,.24);
+    }
+    .coastal-video-frame::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.17;
+      mix-blend-mode:screen;
+      background-image:radial-gradient(rgba(255,255,255,.5) .55px,transparent .7px);
+      background-size:8px 8px;
+    }
+    .coastal-player{display:block;width:100%;aspect-ratio:16/9;background:#11110f;}
+    .coastal-film-caption{display:flex;align-items:flex-start;gap:10px;margin:14px 4px 2px;color:#655d52;font-size:13px;line-height:1.65;}
+    .coastal-film-caption strong{color:#423b32;white-space:nowrap;}
+    .coastal-status{min-height:21px;margin:10px 4px 0;color:#71675a;font-size:13px;line-height:1.55;}
+    .screening-list{display:grid;gap:11px;align-content:start;}
+    .screening-card{
+      display:grid;
+      grid-template-columns:106px minmax(0,1fr);
+      gap:12px;
+      width:100%;
+      padding:9px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      color:var(--ink);
+      background:rgba(255,249,237,.8);
+      text-align:left;
+      cursor:pointer;
+      transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
+    }
+    .screening-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(57,40,24,.11);}
+    .screening-card[aria-pressed="true"]{border-color:var(--accent-2);background:#e8f2f1;box-shadow:inset 0 0 0 1px rgba(31,101,114,.18);}
+    .screening-card:focus-visible{outline:3px solid rgba(31,101,114,.58);outline-offset:3px;}
+    .screening-poster{width:106px;height:76px;object-fit:cover;border-radius:14px;background:#d6ddd7;}
+    .screening-card-copy{min-width:0;display:grid;align-content:center;gap:4px;}
+    .screening-card-copy small{color:var(--accent-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+    .screening-card-copy strong{font-size:16px;line-height:1.2;}
+    .screening-card-copy span{color:var(--muted);font-size:12.5px;line-height:1.5;}
+    .screening-card[aria-pressed="true"] .screening-card-copy small::after{content:" · 此刻停在这里";}
+
+    @media (max-width:1000px){
+      .coastal-screenings-shell{grid-template-columns:1fr;}
+      .screening-list{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .screening-card{grid-template-columns:1fr;gap:8px;}
+      .screening-poster{width:100%;height:auto;aspect-ratio:16/9;}
+    }
+
+    @media (max-width:720px){
+      .coastal-screenings{padding-top:8px;}
+      .coastal-screenings-shell{gap:14px;padding:10px;border-radius:27px;}
+      .coastal-video-frame{border-width:7px;border-radius:20px;}
+      .coastal-film-caption{display:block;margin:11px 2px 0;font-size:12.5px;}
+      .coastal-film-caption strong{display:block;margin-bottom:3px;}
+      .coastal-status{margin-left:2px;margin-right:2px;font-size:12.5px;}
+      .screening-list{grid-template-columns:1fr;gap:9px;}
+      .screening-card{grid-template-columns:102px minmax(0,1fr);padding:8px;}
+      .screening-poster{width:102px;height:72px;aspect-ratio:auto;}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .screening-card{transition:none;}
+      .screening-card:hover{transform:none;}
+    }
+
   </style>
 </head>
 <body>
@@ -721,6 +805,33 @@
     <div class="section-head"><div><span class="eyebrow">🎨 Hand-drawn map gallery</span><h2>手绘地图画廊</h2><p>每一张地图都像从旅行本里撕下的一页：有墨线、海浪、红色箭头和小小图标。点击即可放大，在纸张纹理里重新看见这趟英伦南行。</p></div></div>
     <div class="toolbar" id="mapFilters"></div>
     <div class="map-grid" id="mapGrid"></div>
+  </section>
+
+  <section class="section coastal-screenings" id="coastal-screenings" aria-labelledby="coastalScreeningsTitle">
+    <div class="section-head"><div><span class="eyebrow">🎞️ Coastal Screenings</span><h2 id="coastalScreeningsTitle">海岸放映</h2><p>让海风替地图翻一页：Brighton 的卵石滩先亮起，白崖在暮色里慢慢退远，Cornwall 的港湾把潮汐收进屋檐。点亮一张影笺，把余下的时间交给海。</p></div></div>
+    <div class="coastal-screenings-shell">
+      <div class="coastal-player-wrap">
+        <div class="coastal-video-frame">
+          <video id="coastalPlayer" class="coastal-player" controls playsinline preload="metadata" poster="assets/videos/brighton-pier-pebbled-beach-poster.webp" src="assets/videos/brighton-pier-pebbled-beach.mp4" aria-label="Brighton 海岸影片播放器" aria-describedby="coastalDisclosure coastalStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+        </div>
+        <p class="coastal-film-caption" id="coastalDisclosure"><strong>海岸意象 · 写给风与潮汐的影笺</strong><span>这些画面借想象抵达尚未启程的海岸；它们不是现场记录，而是海风先替旅程写下的一页。播放与声音都由你决定。</span></p>
+        <p class="coastal-status" id="coastalStatus" role="status" aria-live="polite">Brighton 的海风正在靠岸；播放与声音都由你决定。</p>
+      </div>
+      <div class="screening-list" role="group" aria-label="海岸影片选择">
+        <button class="screening-card" type="button" data-coastal-video="0" aria-pressed="true" aria-controls="coastalPlayer">
+          <img class="screening-poster" src="assets/videos/brighton-pier-pebbled-beach-poster.webp" alt="Brighton 码头与卵石海滩的影片海报" loading="lazy" />
+          <span class="screening-card-copy"><small>Brighton · 06 秒</small><strong>卵石与码头</strong><span>码头把灯影递给卵石滩，第一阵海风从这里启程。</span></span>
+        </button>
+        <button class="screening-card" type="button" data-coastal-video="1" aria-pressed="false" aria-controls="coastalPlayer">
+          <img class="screening-poster" src="assets/videos/seven-sisters-white-cliffs-poster.webp" alt="Seven Sisters 白崖与灯塔日落的影片海报" loading="lazy" />
+          <span class="screening-card-copy"><small>Seven Sisters · 20 秒</small><strong>白崖的暮色</strong><span>暮色沿白崖缓缓落下，灯塔替远海留一盏迟到的光。</span></span>
+        </button>
+        <button class="screening-card" type="button" data-coastal-video="2" aria-pressed="false" aria-controls="coastalPlayer">
+          <img class="screening-poster" src="assets/videos/cornwall-coastal-town-aerial-poster.webp" alt="Cornwall 海岸小镇航拍的影片海报" loading="lazy" />
+          <span class="screening-card-copy"><small>Cornwall · 50 秒</small><strong>小镇与潮汐</strong><span>屋檐依着港湾层层醒来，潮汐在小镇脚下写完长长一页。</span></span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <section class="section">
@@ -910,7 +1021,104 @@
       });
       updateState();
     }
-    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
+    function initCoastalScreenings(){
+      const player=qs('#coastalPlayer');
+      const status=qs('#coastalStatus');
+      const cards=qsa('[data-coastal-video]');
+      if(!player||!status||!cards.length)return;
+
+      const videos=[
+        {src:'assets/videos/brighton-pier-pebbled-beach.mp4',poster:'assets/videos/brighton-pier-pebbled-beach-poster.webp',label:'Brighton 海岸'},
+        {src:'assets/videos/seven-sisters-white-cliffs.mp4',poster:'assets/videos/seven-sisters-white-cliffs-poster.webp',label:'Seven Sisters 白崖'},
+        {src:'assets/videos/cornwall-coastal-town-aerial.mp4',poster:'assets/videos/cornwall-coastal-town-aerial-poster.webp',label:'Cornwall 海岸'}
+      ];
+      const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      const shouldSaveData=()=>Boolean(connection?.saveData)||['slow-2g','2g'].includes(connection?.effectiveType);
+      const canWarm=()=>!shouldSaveData();
+      const preloadedSources=new Map();
+      let activeIndex=0;
+      let warmStarted=false;
+      let warmController=null;
+
+      const updateCards=()=>cards.forEach((card,index)=>card.setAttribute('aria-pressed',index===activeIndex?'true':'false'));
+      const sourceIsReady=()=>player.readyState>=HTMLMediaElement.HAVE_FUTURE_DATA;
+      const sourceFor=index=>preloadedSources.get(index)||videos[index].src;
+      const usePreloadedSource=index=>{
+        if(activeIndex!==index||!preloadedSources.has(index)||!player.paused||player.currentTime>.05)return;
+        player.src=sourceFor(index);
+        player.preload='auto';
+        player.load();
+      };
+      const selectVideo=index=>{
+        if(index===activeIndex)return;
+        const selected=videos[index];
+        activeIndex=index;
+        player.pause();
+        player.poster=selected.poster;
+        player.src=sourceFor(index);
+        player.setAttribute('aria-label',`${selected.label} 影片播放器`);
+        player.preload='auto';
+        player.load();
+        updateCards();
+        status.textContent=`${selected.label} 已翻到眼前；播放与声音仍由你决定。`;
+      };
+      const warmVideo=async index=>{
+        if(!canWarm()||preloadedSources.has(index))return;
+        warmController=new AbortController();
+        try{
+          const response=await fetch(videos[index].src,{cache:'force-cache',signal:warmController.signal});
+          if(!response.ok)throw new Error(`HTTP ${response.status}`);
+          const blob=await response.blob();
+          if(!blob.type.startsWith('video/'))throw new Error('Unexpected media type');
+          preloadedSources.set(index,URL.createObjectURL(blob));
+          usePreloadedSource(index);
+        }catch(error){
+          if(error.name!=='AbortError')console.warn(`未能预热 ${videos[index].label}`,error);
+        }finally{
+          warmController=null;
+        }
+      };
+      const warmAll=async()=>{
+        if(warmStarted||!canWarm())return;
+        warmStarted=true;
+        for(let index=0;index<videos.length&&canWarm();index+=1)await warmVideo(index);
+        warmStarted=false;
+      };
+      const scheduleWarm=()=>{
+        if(!canWarm()||warmStarted)return;
+        const launch=()=>void warmAll();
+        if('requestIdleCallback' in window)window.requestIdleCallback(launch,{timeout:2200});
+        else window.setTimeout(launch,1400);
+      };
+
+      player.addEventListener('loadstart',()=>{status.textContent=`${videos[activeIndex].label} 正沿着海面靠近；播放器不会自行播放。`;});
+      player.addEventListener('canplay',()=>{status.textContent=`${videos[activeIndex].label} 已停在这一页 · 点按播放器，让声音与海风一起抵达。`;});
+      player.addEventListener('error',()=>{status.textContent=`${videos[activeIndex].label} 暂时没能靠岸；请稍后再试，或翻到另一张影笺。`;});
+      cards.forEach((card,index)=>{
+        card.addEventListener('click',()=>selectVideo(index));
+        card.addEventListener('keydown',event=>{
+          const keys=['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Home','End'];
+          if(!keys.includes(event.key))return;
+          event.preventDefault();
+          let next=index;
+          if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index+cards.length-1)%cards.length;
+          if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%cards.length;
+          if(event.key==='Home')next=0;
+          if(event.key==='End')next=cards.length-1;
+          cards[next].focus();
+        });
+      });
+      window.addEventListener('load',scheduleWarm,{once:true});
+      if(document.readyState==='complete')scheduleWarm();
+      connection?.addEventListener?.('change',()=>{
+        if(canWarm())scheduleWarm();
+        else warmController?.abort();
+      });
+      window.addEventListener('pagehide',()=>preloadedSources.forEach(source=>URL.revokeObjectURL(source)),{once:true});
+      updateCards();
+      if(sourceIsReady())status.textContent='Brighton 海岸已停在这一页 · 点按播放器，让声音与海风一起抵达。';
+    }
+    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); initCoastalScreenings(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
     init();
   </script>
 </body>
