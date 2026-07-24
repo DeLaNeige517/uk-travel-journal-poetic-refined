@@ -812,7 +812,7 @@
     <div class="coastal-screenings-shell">
       <div class="coastal-player-wrap">
         <div class="coastal-video-frame">
-          <video id="coastalPlayer" class="coastal-player" controls playsinline preload="metadata" poster="assets/videos/brighton-pier-pebbled-beach-poster.webp" src="assets/videos/brighton-pier-pebbled-beach.mp4" aria-label="Brighton 海岸影片播放器" aria-describedby="coastalDisclosure coastalStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+          <video id="coastalPlayer" class="coastal-player" controls playsinline preload="metadata" poster="assets/videos/brighton-pier-pebbled-beach-poster.webp" src="assets/videos/brighton-pier-pebbled-beach.mp4?v=51300d9" aria-label="Brighton 海岸影片播放器" aria-describedby="coastalDisclosure coastalStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
         </div>
         <p class="coastal-film-caption" id="coastalDisclosure"><strong>海岸意象 · 写给风与潮汐的影笺</strong><span>这些画面借想象抵达尚未启程的海岸；它们不是现场记录，而是海风先替旅程写下的一页。播放与声音都由你决定。</span></p>
         <p class="coastal-status" id="coastalStatus" role="status" aria-live="polite">Brighton 的海风正在靠岸；播放与声音都由你决定。</p>
@@ -1028,9 +1028,9 @@
       if(!player||!status||!cards.length)return;
 
       const videos=[
-        {src:'assets/videos/brighton-pier-pebbled-beach.mp4',poster:'assets/videos/brighton-pier-pebbled-beach-poster.webp',label:'Brighton 海岸'},
-        {src:'assets/videos/seven-sisters-white-cliffs.mp4',poster:'assets/videos/seven-sisters-white-cliffs-poster.webp',label:'Seven Sisters 白崖'},
-        {src:'assets/videos/cornwall-coastal-town-aerial.mp4',poster:'assets/videos/cornwall-coastal-town-aerial-poster.webp',label:'Cornwall 海岸'}
+        {src:'assets/videos/brighton-pier-pebbled-beach.mp4?v=51300d9',poster:'assets/videos/brighton-pier-pebbled-beach-poster.webp',label:'Brighton 海岸'},
+        {src:'assets/videos/seven-sisters-white-cliffs.mp4?v=51300d9',poster:'assets/videos/seven-sisters-white-cliffs-poster.webp',label:'Seven Sisters 白崖'},
+        {src:'assets/videos/cornwall-coastal-town-aerial.mp4?v=51300d9',poster:'assets/videos/cornwall-coastal-town-aerial-poster.webp',label:'Cornwall 海岸'}
       ];
       const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
       const shouldSaveData=()=>Boolean(connection?.saveData)||['slow-2g','2g'].includes(connection?.effectiveType);
