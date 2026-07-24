@@ -721,7 +721,7 @@
 
     @media (max-width:1000px){
       .coastal-screenings-shell{grid-template-columns:1fr;}
-      .screening-list{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .screening-list{grid-template-columns:repeat(2,minmax(0,1fr));}
       .screening-card{grid-template-columns:1fr;gap:8px;}
       .screening-poster{width:100%;height:auto;aspect-ratio:16/9;}
     }
@@ -812,7 +812,7 @@
     <div class="coastal-screenings-shell">
       <div class="coastal-player-wrap">
         <div class="coastal-video-frame">
-          <video id="coastalPlayer" class="coastal-player" controls playsinline preload="metadata" poster="assets/videos/brighton-pier-pebbled-beach-poster.webp" src="assets/videos/brighton-pier-pebbled-beach.mp4?v=51300d9" aria-label="Brighton 海岸影片播放器" aria-describedby="coastalDisclosure coastalStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+          <video id="coastalPlayer" class="coastal-player" controls playsinline loop preload="metadata" poster="assets/videos/brighton-pier-pebbled-beach-poster.webp" src="assets/videos/brighton-pier-pebbled-beach.mp4?v=51300d9" aria-label="Brighton 海岸影片播放器" aria-describedby="coastalDisclosure coastalStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
         </div>
         <p class="coastal-film-caption" id="coastalDisclosure"><strong>海岸意象 · 写给风与潮汐的影笺</strong><span>这些画面借想象抵达尚未启程的海岸；它们不是现场记录，而是海风先替旅程写下的一页。播放与声音都由你决定。</span></p>
         <p class="coastal-status" id="coastalStatus" role="status" aria-live="polite">Brighton 的海风正在靠岸；播放与声音都由你决定。</p>
@@ -827,8 +827,12 @@
           <span class="screening-card-copy"><small>Seven Sisters · 20 秒</small><strong>白崖的暮色</strong><span>暮色沿白崖缓缓落下，灯塔替远海留一盏迟到的光。</span></span>
         </button>
         <button class="screening-card" type="button" data-coastal-video="2" aria-pressed="false" aria-controls="coastalPlayer">
-          <img class="screening-poster" src="assets/videos/cornwall-coastal-town-aerial-poster.webp" alt="Cornwall 海岸小镇航拍的影片海报" loading="lazy" />
+          <img class="screening-poster" src="assets/videos/cornwall-coastal-town-aerial-poster.webp?v=20260724-audio" alt="Cornwall 海岸小镇航拍的影片海报" loading="lazy" />
           <span class="screening-card-copy"><small>Cornwall · 50 秒</small><strong>小镇与潮汐</strong><span>屋檐依着港湾层层醒来，潮汐在小镇脚下写完长长一页。</span></span>
+        </button>
+        <button class="screening-card" type="button" data-coastal-video="3" aria-pressed="false" aria-controls="coastalPlayer">
+          <img class="screening-poster" src="assets/videos/cornwall-coastal-town-fog-aerial-poster.webp?v=20260724" alt="Cornwall 雾中海岸小镇航拍的影片海报" loading="lazy" />
+          <span class="screening-card-copy"><small>Cornwall · 70 秒</small><strong>雾岸与日落</strong><span>雾从港湾漫上石屋，悬崖把最后一束金光交给潮声。</span></span>
         </button>
       </div>
     </div>
@@ -1030,7 +1034,8 @@
       const videos=[
         {src:'assets/videos/brighton-pier-pebbled-beach.mp4?v=51300d9',poster:'assets/videos/brighton-pier-pebbled-beach-poster.webp',label:'Brighton 海岸'},
         {src:'assets/videos/seven-sisters-white-cliffs.mp4?v=51300d9',poster:'assets/videos/seven-sisters-white-cliffs-poster.webp',label:'Seven Sisters 白崖'},
-        {src:'assets/videos/cornwall-coastal-town-aerial.mp4?v=51300d9',poster:'assets/videos/cornwall-coastal-town-aerial-poster.webp',label:'Cornwall 海岸'}
+        {src:'assets/videos/cornwall-coastal-town-aerial.mp4?v=20260724-audio',poster:'assets/videos/cornwall-coastal-town-aerial-poster.webp?v=20260724-audio',label:'Cornwall 海岸'},
+        {src:'assets/videos/cornwall-coastal-town-fog-aerial.mp4?v=20260724',poster:'assets/videos/cornwall-coastal-town-fog-aerial-poster.webp?v=20260724',label:'Cornwall 雾岸'}
       ];
       const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
       const shouldSaveData=()=>Boolean(connection?.saveData)||['slow-2g','2g'].includes(connection?.effectiveType);
@@ -1049,18 +1054,28 @@
         player.preload='auto';
         player.load();
       };
+      const playSelected=()=>{
+        const selected=videos[activeIndex];
+        const playAttempt=player.play();
+        if(playAttempt)playAttempt.catch(error=>{
+          console.warn(`未能自动播放 ${selected.label}`,error);
+          status.textContent=`${selected.label} 已就绪；浏览器没有自动播放，请点按播放器。`;
+        });
+      };
       const selectVideo=index=>{
-        if(index===activeIndex)return;
         const selected=videos[index];
-        activeIndex=index;
-        player.pause();
-        player.poster=selected.poster;
-        player.src=sourceFor(index);
-        player.setAttribute('aria-label',`${selected.label} 影片播放器`);
-        player.preload='auto';
-        player.load();
-        updateCards();
-        status.textContent=`${selected.label} 已翻到眼前；播放与声音仍由你决定。`;
+        if(index!==activeIndex){
+          activeIndex=index;
+          player.pause();
+          player.poster=selected.poster;
+          player.src=sourceFor(index);
+          player.setAttribute('aria-label',`${selected.label} 影片播放器`);
+          player.preload='auto';
+          player.load();
+          updateCards();
+        }
+        status.textContent=`${selected.label} 正沿着海面靠近，准备循环播放。`;
+        playSelected();
       };
       const warmVideo=async index=>{
         if(!canWarm()||preloadedSources.has(index))return;
@@ -1091,8 +1106,14 @@
         else window.setTimeout(launch,1400);
       };
 
-      player.addEventListener('loadstart',()=>{status.textContent=`${videos[activeIndex].label} 正沿着海面靠近；播放器不会自行播放。`;});
-      player.addEventListener('canplay',()=>{status.textContent=`${videos[activeIndex].label} 已停在这一页 · 点按播放器，让声音与海风一起抵达。`;});
+      player.addEventListener('loadstart',()=>{status.textContent=`${videos[activeIndex].label} 正沿着海面靠近，准备播放。`;});
+      player.addEventListener('canplay',()=>{
+        status.textContent=player.paused
+          ?`${videos[activeIndex].label} 已停在这一页 · 点按影笺即可播放。`
+          :`${videos[activeIndex].label} 正在循环播放。`;
+      });
+      player.addEventListener('play',()=>{status.textContent=`${videos[activeIndex].label} 正在循环播放。`;});
+      player.addEventListener('pause',()=>{status.textContent=`${videos[activeIndex].label} 已暂停 · 点按影笺继续播放。`;});
       player.addEventListener('error',()=>{status.textContent=`${videos[activeIndex].label} 暂时没能靠岸；请稍后再试，或翻到另一张影笺。`;});
       cards.forEach((card,index)=>{
         card.addEventListener('click',()=>selectVideo(index));

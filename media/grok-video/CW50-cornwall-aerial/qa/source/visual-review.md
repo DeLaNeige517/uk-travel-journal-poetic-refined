@@ -1,0 +1,1 @@
+PASS — The coastal montage remains clear and stable across the representative frames, the new poster matches the opening aerial view, and the audible production derivative is suitable for the Coastal Screenings player. The final beach shot cuts back to the opening aerial when the browser loops; this is an intentional montage restart rather than a seamless visual loop.

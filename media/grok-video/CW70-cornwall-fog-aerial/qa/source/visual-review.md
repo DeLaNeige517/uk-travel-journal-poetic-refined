@@ -1,0 +1,1 @@
+PASS — The fog, harbour architecture, boat sequence, Mount, theatre, beaches, and sunset remain coherent across the representative frames. The distinct foggy aerial poster accurately introduces the new entry. The sunset cuts back to the opening fog aerial when the browser loops; this is an intentional montage restart rather than a seamless visual loop.
