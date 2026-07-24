@@ -18,6 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 1. **CSS 自定义属性**（`:root`）— 定义手绘/纸质风格配色（暖色调：`--paper`、`--ink`、`--accent`、`--line` 等）
 2. **数据数组**（在 `<script>` 中）— `maps`、`filters`、`days`、`checks` 驱动所有动态渲染
 3. **渲染函数** — `renderFilters()`、`renderMaps()`、`renderDays()`、`renderChecks()` 从数据数组生成 HTML
+4. **媒体交互** — `initRouteMotion()` 管理首页动态路线；`initCoastalScreenings()` 管理海岸影片切换、预热、键盘操作与省流量策略
 
 ### 主要板块（HTML ID）
 
@@ -26,6 +27,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 首屏 | `#top` | 落地页头，含总览拍立得卡片 |
 | 概述 | `#overview` | 4 列信息卡片，解释游记设计理念 |
 | 地图画廊 | `#maps` | 可筛选的 6 张手绘地图卡片网格 |
+| 动态路线 | (无) | 首页动态路线视频，支持延迟加载和播放控制 |
+| 海岸放映 | `#coastal-screenings` | Brighton、Seven Sisters、Cornwall 三段影片切换 |
 | 精选 | (无) |  Cornwall 精选章节 |
 | 旅行章节 | `#itinerary` | 按日期划分的旅行章节，侧边栏标签切换 |
 | 书签 | `#checklist` | 旅前书签（状态存在 localStorage 中） |
@@ -41,18 +44,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 静态资源
 
-所有图片在 `assets/maps/` 目录下。每张地图有三个版本：
+所有地图图片在 `assets/maps/` 目录下。每张地图有三个版本：
 - `*.webp` — 卡片/缩略图展示（懒加载）
 - `*-thumb.webp` — 小缩略图
 - `*.png` — 全分辨率（灯箱查看）
 
 地图文件：`overview`、`brighton`、`seven-sisters`、`cotswolds`、`cornwall`、`london`
 
+影片与海报在 `assets/videos/` 目录下：
+
+- `uk-itinerary-map-v1.mp4` 与 `uk-itinerary-map-v1-poster.webp` — 首页动态路线
+- `brighton-pier-pebbled-beach.mp4` 与对应海报 — Brighton
+- `seven-sisters-white-cliffs.mp4` 与对应海报 — Seven Sisters
+- `cornwall-coastal-town-aerial.mp4` 与对应海报 — Cornwall
+
+海岸影片默认不自动播放；空闲时会按网络条件预热，`saveData`、`slow-2g` 和 `2g` 下跳过预热。影片旁的说明必须保留，明确这些是创作性视觉素材而非现场记录。
+
 ## 编辑指南
 
 - **新增地图**：在 `maps` 数组中添加条目 + 在 `assets/maps/` 中添加对应图片
 - **新增一天行程**：在 `days` 数组中添加条目（通过 `map` 字段关联 `maps` 中的地图）
 - **新增书签项**：在 `checks` 数组中添加条目
+- **新增海岸影片**：在 `initCoastalScreenings()` 的 `videos` 数组中添加 MP4 与海报路径，同时在 `#coastal-screenings` 中添加选择卡片
 - **修改样式**：CSS 从上到下组织（变量 → 基础样式 → 各板块 → 媒体查询 → 视觉秩序覆盖层 → 精细化覆盖层）
 - CSS 有多层覆盖块（约 103-564 行），在基础样式之上调整组件节奏和响应式行为
 
@@ -62,3 +75,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 所有内容必须保持在 `index.html` 中（或作为静态资源链接）
 - 不依赖任何外部 CDN 或第三方库 — 完全自包含
 - 文件大小很重要：这是一个直接提供的单个 HTML 文件
+- 视频必须作为仓库内静态资源引用，不使用外部视频 CDN；新增视频后要检查 Pages 单文件大小限制和实际 `Content-Type`
