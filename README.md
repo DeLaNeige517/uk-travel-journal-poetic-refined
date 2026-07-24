@@ -52,10 +52,20 @@ assets/videos/
 ├── uk-itinerary-map-v1.{mp4,poster.webp}             # 首页动态路线
 ├── brighton-pier-pebbled-beach.{mp4,poster.webp}    # Brighton 卵石与码头
 ├── seven-sisters-white-cliffs.{mp4,poster.webp}     # Seven Sisters 白崖
-└── cornwall-coastal-town-aerial.{mp4,poster.webp}   # Cornwall 海岸小镇
+├── cornwall-coastal-town-aerial.{mp4,poster.webp}   # Cornwall 海岸小镇
+└── cornwall-coastal-town-fog-aerial.{mp4,poster.webp} # Cornwall 雾岸
 ```
 
-海岸影片不会自动播放；用户选择影片后可自行控制播放与声音。页面会在浏览器空闲时预热影片，在省流量或慢速网络下跳过预热。影片意象属于创作性视觉素材，不是现场记录，页面已保留对应说明。
+海岸影片不会在页面载入时自动播放；用户点击任意影笺后，所选影片会立即播放并循环，仍可通过原生控件暂停和调整声音。页面会在浏览器空闲时预热影片，在省流量或慢速网络下跳过预热。影片意象属于创作性视觉素材，不是现场记录，页面已保留对应说明。
+
+## 媒体 QA
+
+新增或替换的 Cornwall 影片保留了独立的技术和视觉验收记录：
+
+- [CW50 Cornwall aerial 技术报告](media/grok-video/CW50-cornwall-aerial/qa/source/technical-report.md) 与 [视觉审查](media/grok-video/CW50-cornwall-aerial/qa/source/visual-review.md)
+- [CW70 Cornwall fog aerial 技术报告](media/grok-video/CW70-cornwall-fog-aerial/qa/source/technical-report.md) 与 [视觉审查](media/grok-video/CW70-cornwall-fog-aerial/qa/source/visual-review.md)
+
+报告旁的 contact sheet 用于抽样核对源视频与生产压缩版本的画面一致性。视频进入 Pages 前应同时检查文件大小、音频轨道、海报匹配和线上 `Content-Type`。
 
 ## 自定义
 
