@@ -743,6 +743,66 @@
       .screening-card:hover{transform:none;}
     }
 
+    /* 龙崽同行：横竖两页影像保持各自完整的画幅与留白 */
+    .dragon-journey{padding-top:14px;scroll-margin-top:92px;}
+    .dragon-journey-shell{
+      display:grid;
+      grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+      gap:20px;
+      align-items:start;
+    }
+    .dragon-film-card{
+      display:flex;
+      flex-direction:column;
+      gap:13px;
+      min-width:0;
+      padding:15px;
+      border:1px solid var(--line);
+      border-radius:32px;
+      background:rgba(255,255,255,.66);
+      box-shadow:0 16px 42px rgba(57,40,24,.09);
+    }
+    .dragon-film-card.portrait{background:linear-gradient(150deg,rgba(226,242,224,.82),rgba(255,249,237,.84));}
+    .dragon-video-frame{
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      min-height:0;
+      padding:8px;
+      border:1px solid rgba(121,94,57,.22);
+      border-radius:24px;
+      background:#24231d;
+    }
+    .dragon-video-frame.landscape{aspect-ratio:16/9;}
+    .dragon-video-frame.portrait{aspect-ratio:360/487;max-width:390px;width:100%;align-self:center;}
+    .dragon-video{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:17px;
+      background:#11110f;
+    }
+    .dragon-film-copy{padding:2px 5px 4px;}
+    .dragon-film-copy small{display:block;color:var(--accent-2);font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+    .dragon-film-copy h3{margin:6px 0 7px;font-size:clamp(22px,2.6vw,31px);line-height:1.12;letter-spacing:-.04em;}
+    .dragon-film-copy p{margin:0;color:var(--muted);font-size:14px;line-height:1.75;}
+    .dragon-disclosure{margin:16px 4px 0;color:#655d52;font-size:13px;line-height:1.7;}
+    .dragon-disclosure strong{color:#423b32;}
+    .dragon-status{min-height:21px;margin:8px 5px 0;color:#71675a;font-size:12.5px;line-height:1.55;}
+
+    @media (max-width:720px){
+      .dragon-journey{padding-top:6px;}
+      .dragon-journey-shell{grid-template-columns:1fr;gap:13px;}
+      .dragon-film-card{padding:10px;border-radius:26px;gap:10px;}
+      .dragon-video-frame{padding:6px;border-radius:20px;}
+      .dragon-video{border-radius:14px;}
+      .dragon-film-copy{padding:1px 3px 3px;}
+      .dragon-film-copy h3{font-size:25px;}
+      .dragon-disclosure{margin:13px 3px 0;font-size:12.5px;}
+      .dragon-status{margin:7px 3px 0;}
+    }
+
   </style>
 </head>
 <body>
@@ -754,11 +814,11 @@
         <span><strong>UK Travel Journal</strong><small>Brighton · Cheltenham · Cornwall · London</small></span>
       </a>
       <div class="nav-links">
-        <a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a>
+        <a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a>
       </div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
     </div>
-    <div class="mobile-menu" id="mobileMenu"><a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a></div>
+    <div class="mobile-menu" id="mobileMenu"><a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a></div>
   </nav>
 
   <header id="top" class="hero">
@@ -848,6 +908,27 @@
   <section class="section" id="itinerary">
     <div class="section-head"><div><span class="eyebrow">📅 Travel chapters</span><h2>旅行章节</h2><p>点击日期，像翻页一样切换旅程章节。每一页保留必要时间线，同时用更文艺的文字呈现当天的气味、光线和城市性格。</p></div></div>
     <div class="itinerary-shell"><aside class="side-tabs" id="dayTabs"></aside><main id="dayPanels"></main></div>
+  </section>
+
+  <section class="section dragon-journey" id="dragon-journey" aria-labelledby="dragonJourneyTitle">
+    <div class="section-head"><div><span class="eyebrow">🐉 Little companions</span><h2 id="dragonJourneyTitle">两只龙崽崽，和我们一起英伦南行</h2><p>它们把不必赶路的时刻装进口袋：一只替海风蘸上颜色，一只穿好亮绿外套。等列车向西，等云影掠过石屋，也等我们把旅程慢慢写完。</p></div></div>
+    <div class="dragon-journey-shell">
+      <article class="dragon-film-card landscape">
+        <div class="dragon-video-frame landscape">
+          <video id="dragonPaintedVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-painted-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-painted-journey.mp4?v=20260801-dragon" aria-label="把海风画进柔软的颜色影片" aria-describedby="dragonDisclosure dragonPaintedStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+        </div>
+        <div class="dragon-film-copy"><small>Brighton → Cornwall</small><h3>把海风画进柔软的颜色</h3><p>浅蓝从卵石滩一路晕到康沃尔的潮线，龙崽把每一阵风都画得很轻，像手账里舍不得合上的一页。</p></div>
+        <p class="dragon-status" id="dragonPaintedStatus" role="status" aria-live="polite">影片已备好；播放与声音都由你决定。</p>
+      </article>
+      <article class="dragon-film-card portrait">
+        <div class="dragon-video-frame portrait">
+          <video id="dragonPortraitVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-portrait-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-portrait-journey.mp4?v=20260801-dragon" aria-label="穿着亮绿外套去远方影片" aria-describedby="dragonDisclosure dragonPortraitStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+        </div>
+        <div class="dragon-film-copy"><small>Along the train window</small><h3>穿着亮绿外套去远方</h3><p>小小的脚步不急着抵达，只贴着车窗看草坡退后；亮绿像一枚会移动的书签，替远方先占好位置。</p></div>
+        <p class="dragon-status" id="dragonPortraitStatus" role="status" aria-live="polite">影片已备好；播放与声音都由你决定。</p>
+      </article>
+    </div>
+    <p class="dragon-disclosure" id="dragonDisclosure"><strong>创作性旅行意象 · 非现场记录。</strong> 两只龙崽崽陪着想象散步；播放与声音都由访客决定。</p>
   </section>
 
   <section class="section" id="checklist">
@@ -1139,7 +1220,115 @@
       updateCards();
       if(sourceIsReady())status.textContent='Brighton 海岸已停在这一页 · 点按播放器，让声音与海风一起抵达。';
     }
-    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); initCoastalScreenings(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
+    function initDragonJourney(){
+      const section=qs('#dragon-journey');
+      const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      const films=[
+        {video:qs('#dragonPaintedVideo'),status:qs('#dragonPaintedStatus'),src:'assets/videos/dragon-companions-painted-journey.mp4?v=20260801-dragon',label:'把海风画进柔软的颜色'},
+        {video:qs('#dragonPortraitVideo'),status:qs('#dragonPortraitStatus'),src:'assets/videos/dragon-companions-portrait-journey.mp4?v=20260801-dragon',label:'穿着亮绿外套去远方'}
+      ];
+      if(!section||films.some(film=>!film.video||!film.status))return;
+
+      const shouldSkip=()=>Boolean(connection?.saveData)||['slow-2g','2g'].includes(connection?.effectiveType);
+      const blobSources=new Map();
+      const started=new Set();
+      let sectionNear=false;
+      let preloadRunning=false;
+      let activeController=null;
+      let idleHandle=null;
+
+      const setStatus=(index,message)=>{films[index].status.textContent=message;};
+      const useBlobIfUnstarted=index=>{
+        const film=films[index];
+        const blobSource=blobSources.get(index);
+        if(!blobSource||started.has(index))return;
+        film.video.src=blobSource;
+        film.video.preload='auto';
+        film.video.load();
+      };
+      const preloadOne=async index=>{
+        if(shouldSkip()||blobSources.has(index))return;
+        const film=films[index];
+        activeController=new AbortController();
+        setStatus(index,`正在为《${film.label}》整理下一页；仍可直接播放。`);
+        try{
+          const response=await fetch(film.src,{cache:'force-cache',signal:activeController.signal});
+          if(!response.ok)throw new Error(`HTTP ${response.status}`);
+          const blob=await response.blob();
+          if(!blob.type.startsWith('video/'))throw new Error('Unexpected media type');
+          if(shouldSkip())return;
+          blobSources.set(index,URL.createObjectURL(blob));
+          useBlobIfUnstarted(index);
+          setStatus(index,started.has(index)
+            ?`《${film.label}》正在播放；播放与声音都由你决定。`
+            :`《${film.label}》已在本页等候；播放与声音都由你决定。`);
+        }catch(error){
+          if(error.name!=='AbortError'){
+            console.warn(`未能预加载《${film.label}》`,error);
+            setStatus(index,`《${film.label}》仍可直接播放；预加载暂未完成。`);
+          }
+        }finally{
+          activeController=null;
+        }
+      };
+      const preloadInOrder=async()=>{
+        if(preloadRunning||!sectionNear||shouldSkip())return;
+        preloadRunning=true;
+        try{
+          for(let index=0;index<films.length&&!shouldSkip();index+=1)await preloadOne(index);
+        }finally{
+          preloadRunning=false;
+        }
+      };
+      const schedulePreload=()=>{
+        if(!sectionNear||shouldSkip()||preloadRunning||idleHandle!==null)return;
+        const launch=()=>{
+          idleHandle=null;
+          void preloadInOrder();
+        };
+        if('requestIdleCallback' in window)idleHandle=window.requestIdleCallback(launch,{timeout:1800});
+        else idleHandle=window.setTimeout(launch,900);
+      };
+      const scheduleAfterLoad=()=>{
+        if(document.readyState==='complete')schedulePreload();
+        else window.addEventListener('load',schedulePreload,{once:true});
+      };
+
+      films.forEach((film,index)=>{
+        film.video.addEventListener('play',()=>{
+          started.add(index);
+          setStatus(index,`《${film.label}》正在播放；播放与声音都由你决定。`);
+        });
+        film.video.addEventListener('pause',()=>{
+          if(started.has(index))setStatus(index,`《${film.label}》已暂停；播放与声音仍由你决定。`);
+        });
+        film.video.addEventListener('error',()=>{
+          setStatus(index,`《${film.label}》暂时没能打开；请稍后重试。`);
+        });
+      });
+
+      if('IntersectionObserver' in window){
+        const observer=new IntersectionObserver(entries=>{
+          if(!entries.some(entry=>entry.isIntersecting))return;
+          sectionNear=true;
+          observer.disconnect();
+          scheduleAfterLoad();
+        },{rootMargin:'1200px 0px',threshold:0});
+        observer.observe(section);
+      }else{
+        sectionNear=true;
+        scheduleAfterLoad();
+      }
+      connection?.addEventListener?.('change',()=>{
+        if(shouldSkip())activeController?.abort();
+        else schedulePreload();
+      });
+      window.addEventListener('pagehide',()=>{
+        activeController?.abort();
+        blobSources.forEach(source=>URL.revokeObjectURL(source));
+      },{once:true});
+    }
+    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); initCoastalScreenings(); initDragonJourney(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
     init();
   </script>
 </body>
