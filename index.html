@@ -915,20 +915,19 @@
     <div class="dragon-journey-shell">
       <article class="dragon-film-card landscape">
         <div class="dragon-video-frame landscape">
-          <video id="dragonPaintedVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-painted-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-painted-journey.mp4?v=20260801-dragon" aria-label="把海风画进柔软的颜色影片" aria-describedby="dragonDisclosure dragonPaintedStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+          <video id="dragonPaintedVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-painted-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-painted-journey.mp4?v=20260801-dragon" aria-label="把海风画进柔软的颜色影片" aria-describedby="dragonPaintedStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
         </div>
         <div class="dragon-film-copy"><small>Brighton → Cornwall</small><h3>把海风画进柔软的颜色</h3><p>浅蓝从卵石滩一路晕到康沃尔的潮线，龙崽把每一阵风都画得很轻，像手账里舍不得合上的一页。</p></div>
-        <p class="dragon-status" id="dragonPaintedStatus" role="status" aria-live="polite">影片已备好；播放与声音都由你决定。</p>
+        <p class="dragon-status" id="dragonPaintedStatus" role="status" aria-live="polite">影片已备好。</p>
       </article>
       <article class="dragon-film-card portrait">
         <div class="dragon-video-frame portrait">
-          <video id="dragonPortraitVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-portrait-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-portrait-journey.mp4?v=20260801-dragon" aria-label="穿着亮绿外套去远方影片" aria-describedby="dragonDisclosure dragonPortraitStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+          <video id="dragonPortraitVideo" class="dragon-video" controls playsinline preload="metadata" poster="assets/videos/dragon-companions-portrait-journey-poster.webp?v=20260801-dragon" src="assets/videos/dragon-companions-portrait-journey.mp4?v=20260801-dragon" aria-label="穿着亮绿外套去远方影片" aria-describedby="dragonPortraitStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
         </div>
         <div class="dragon-film-copy"><small>Along the train window</small><h3>穿着亮绿外套去远方</h3><p>小小的脚步不急着抵达，只贴着车窗看草坡退后；亮绿像一枚会移动的书签，替远方先占好位置。</p></div>
-        <p class="dragon-status" id="dragonPortraitStatus" role="status" aria-live="polite">影片已备好；播放与声音都由你决定。</p>
+        <p class="dragon-status" id="dragonPortraitStatus" role="status" aria-live="polite">影片已备好。</p>
       </article>
     </div>
-    <p class="dragon-disclosure" id="dragonDisclosure"><strong>创作性旅行意象 · 非现场记录。</strong> 两只龙崽崽陪着想象散步；播放与声音都由访客决定。</p>
   </section>
 
   <section class="section" id="checklist">
@@ -1297,10 +1296,10 @@
       films.forEach((film,index)=>{
         film.video.addEventListener('play',()=>{
           started.add(index);
-          setStatus(index,`《${film.label}》正在播放；播放与声音都由你决定。`);
+          setStatus(index,`《${film.label}》正在播放。`);
         });
         film.video.addEventListener('pause',()=>{
-          if(started.has(index))setStatus(index,`《${film.label}》已暂停；播放与声音仍由你决定。`);
+          if(started.has(index))setStatus(index,`《${film.label}》已暂停。`);
         });
         film.video.addEventListener('error',()=>{
           setStatus(index,`《${film.label}》暂时没能打开；请稍后重试。`);

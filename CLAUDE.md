@@ -64,7 +64,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 海岸影片不会在页面载入时自动播放；点击任意影片影笺后，所选影片会立即播放并循环。空闲时会按网络条件预热，`saveData`、`slow-2g` 和 `2g` 下跳过预热。影片旁的说明必须保留，明确这些是创作性视觉素材而非现场记录。
 
-龙崽影片必须保持 `controls playsinline preload="metadata"`，不可自动播放或循环；横屏维持 `16:9`，竖屏维持 `360:487`，且以 `object-fit: contain` 完整呈现画面。`initDragonJourney()` 只在 `#dragon-journey` 接近视口（`rootMargin: 1200px`）、页面 `load` 后的浏览器空闲时间，按横屏再竖屏的顺序用 `fetch(..., { cache: 'force-cache' })` 串行完整下载，并只给尚未播放的播放器切换 Blob URL。`Save-Data`、`slow-2g`、`2g` 时跳过；网络转弱时中止；`pagehide` 时释放 Blob URL。不可把它并入首屏或海岸模块的预热，也不可删去“创作性旅行意象／非现场记录、播放与声音由访客决定”的 HTML 说明。
+龙崽影片必须保持 `controls playsinline preload="metadata"`，不可自动播放或循环；横屏维持 `16:9`，竖屏维持 `360:487`，且以 `object-fit: contain` 完整呈现画面。`initDragonJourney()` 只在 `#dragon-journey` 接近视口（`rootMargin: 1200px`）、页面 `load` 后的浏览器空闲时间，按横屏再竖屏的顺序用 `fetch(..., { cache: 'force-cache' })` 串行完整下载，并只给尚未播放的播放器切换 Blob URL。`Save-Data`、`slow-2g`、`2g` 时跳过；网络转弱时中止；`pagehide` 时释放 Blob URL。不可把它并入首屏或海岸模块的预热。
 
 视频替换或新增时，将对应的技术报告、视觉审查和 contact sheet 保存在 `media/grok-video/<shot>/qa/source/`，并在 README 的“媒体 QA”部分登记入口。
 
