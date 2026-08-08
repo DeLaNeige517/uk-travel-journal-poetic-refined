@@ -16,6 +16,7 @@ Brighton → Seven Sisters → Cheltenham → Cotswolds → Cornwall → London
 - **动态路线** — 首页路线动画支持延迟加载、播放/暂停、减弱动态效果与省流量处理
 - **海岸放映** — Brighton、Seven Sisters、Cornwall 四段影片，可切换播放并提供海报与键盘操作
 - **龙崽同行** — 两只龙崽崽的横竖双影片页；保留完整画幅与原生控件
+- **St Ives 影像札记** — 一段 2 分 43 秒的旁白旅行 vlog，作为 Cornwall 章节与 St Ives 日程之间的情绪转场；页面空闲时会按网络条件后台预加载
 - **旅行章节** — 按日期分页展示每天的行程、路线、餐桌线索与温柔提醒
 - **旅前书签** — 可勾选的出行清单，状态自动保存在浏览器中
 - **灯箱查看器** — 全屏查看高清地图，支持左右切换
@@ -57,6 +58,8 @@ assets/videos/
 ├── cornwall-coastal-town-fog-aerial.{mp4,poster.webp} # Cornwall 雾岸
 ├── dragon-companions-painted-journey.{mp4,poster.webp} # 龙崽横屏同行
 └── dragon-companions-portrait-journey.{mp4,poster.webp} # 龙崽竖屏同行
+├── st-ives-cornwall-anime-narrated.mp4              # St Ives 旁白动画影像
+└── st-ives-cornwall-anime-poster.jpg                # St Ives 影像海报
 ```
 
 海岸影片不会在页面载入时自动播放；用户点击任意影笺后，所选影片会立即播放并循环，仍可通过原生控件暂停和调整声音。页面会在浏览器空闲时预热影片，在省流量或慢速网络下跳过预热。影片意象属于创作性视觉素材，不是现场记录，页面已保留对应说明。
@@ -71,6 +74,7 @@ assets/videos/
 - [CW70 Cornwall fog aerial 技术报告](media/grok-video/CW70-cornwall-fog-aerial/qa/source/technical-report.md) 与 [视觉审查](media/grok-video/CW70-cornwall-fog-aerial/qa/source/visual-review.md)
 - [龙崽横屏同行 QA](media/dragon-journey/painted/qa/source/)
 - [龙崽竖屏同行 QA](media/dragon-journey/portrait/qa/source/)
+- [ST163 St Ives 技术报告](media/grok-video/ST163-st-ives-anime-narrated/qa/source/technical-report.md) 与 [视觉审查](media/grok-video/ST163-st-ives-anime-narrated/qa/source/visual-review.md)
 
 报告旁的 contact sheet 用于抽样核对源视频与生产压缩版本的画面一致性。视频进入 Pages 前应同时检查文件大小、音频轨道、海报匹配和线上 `Content-Type`。
 

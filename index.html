@@ -803,6 +803,30 @@
       .dragon-status{margin:7px 3px 0;}
     }
 
+    /* St Ives 影像札记：像一张被翻到海边的电影手账页 */
+    .st-ives-film{padding-top:34px;}
+    .st-ives-film-shell{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(280px,.68fr);gap:22px;padding:16px;border:1px solid rgba(105,83,71,.26);border-radius:40px;background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(239,225,225,.72)),#fff9ed;box-shadow:0 24px 70px rgba(66,47,42,.14);}
+    .st-ives-film-media{min-width:0;}
+    .st-ives-video-frame{position:relative;overflow:hidden;border:8px solid #292225;border-radius:29px;background:#171316;box-shadow:0 18px 38px rgba(42,31,36,.24);}
+    .st-ives-video-frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:screen;background-image:radial-gradient(rgba(255,255,255,.5) .55px,transparent .7px);background-size:8px 8px;}
+    .st-ives-player{display:block;width:100%;aspect-ratio:16/9;background:#171316;}
+    .st-ives-film-caption{display:flex;align-items:flex-start;gap:10px;margin:14px 4px 2px;color:#655d52;font-size:13px;line-height:1.65;}
+    .st-ives-film-caption strong{color:#423b32;white-space:nowrap;}
+    .st-ives-film-status{min-height:21px;margin:10px 4px 0;color:#71675a;font-size:13px;line-height:1.55;}
+    .st-ives-film-copy{display:flex;flex-direction:column;justify-content:center;padding:12px 14px 16px 2px;}
+    .st-ives-film-copy h2{margin:16px 0 12px;font-size:clamp(31px,3.5vw,49px);line-height:1.02;letter-spacing:-.055em;}
+    .st-ives-film-copy>p{margin:0;color:var(--muted);line-height:1.9;}
+    .st-ives-film-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:22px 0 18px;}
+    .st-ives-film-meta div{padding:12px 13px;border:1px solid rgba(105,83,71,.2);border-radius:17px;background:rgba(255,255,255,.58);}
+    .st-ives-film-meta strong{display:block;font-size:15px;color:#423b32;}
+    .st-ives-film-meta span{display:block;margin-top:3px;color:#756a67;font-size:12px;line-height:1.5;}
+    .st-ives-film-chapters{display:grid;gap:9px;margin:0;padding:0;list-style:none;}
+    .st-ives-film-chapters li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;align-items:start;color:#655d52;font-size:13px;line-height:1.55;}
+    .st-ives-film-chapters b{color:var(--accent);font-size:11px;letter-spacing:.06em;}
+    .st-ives-film-cta{margin-top:21px;align-self:flex-start;}
+    @media (max-width:1000px){.st-ives-film-shell{grid-template-columns:1fr;}.st-ives-film-copy{padding:5px 8px 10px;}.st-ives-film-copy h2{max-width:620px;}.st-ives-film-chapters{grid-template-columns:repeat(3,1fr);}}
+    @media (max-width:720px){.st-ives-film{padding-top:10px;}.st-ives-film-shell{gap:14px;padding:10px;border-radius:28px;}.st-ives-video-frame{border-width:7px;border-radius:21px;}.st-ives-film-caption{display:block;margin:11px 2px 0;font-size:12.5px;}.st-ives-film-caption strong{display:block;margin-bottom:3px;}.st-ives-film-status{margin-left:2px;margin-right:2px;font-size:12.5px;}.st-ives-film-copy{padding:4px 5px 8px;}.st-ives-film-copy h2{font-size:30px;margin:13px 0 9px;}.st-ives-film-copy>p{font-size:15px;line-height:1.78;}.st-ives-film-meta{margin:17px 0 16px;}.st-ives-film-chapters{grid-template-columns:1fr;gap:8px;}.st-ives-film-cta{width:100%;justify-content:center;}}
+
   </style>
 </head>
 <body>
@@ -814,11 +838,11 @@
         <span><strong>UK Travel Journal</strong><small>Brighton · Cheltenham · Cornwall · London</small></span>
       </a>
       <div class="nav-links">
-        <a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a>
+        <a href="#maps">手绘地图</a><a href="#st-ives-film">St Ives 影像</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a>
       </div>
       <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
     </div>
-    <div class="mobile-menu" id="mobileMenu"><a href="#maps">手绘地图</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a></div>
+    <div class="mobile-menu" id="mobileMenu"><a href="#maps">手绘地图</a><a href="#st-ives-film">St Ives 影像</a><a href="#itinerary">旅行章节</a><a href="#dragon-journey">龙崽同行</a><a href="#checklist">旅前书签</a><a href="#notes">旅途边注</a></div>
   </nav>
 
   <header id="top" class="hero">
@@ -902,6 +926,31 @@
     <div class="feature">
       <img src="assets/maps/cornwall.webp" alt="康沃尔海岸旅行手绘地图" class="zoomable" data-map="cornwall" loading="lazy"/>
       <div class="feature-copy"><span class="eyebrow">🌊 Featured chapter</span><h3>Cornwall Coast Days：蓝色海岸的主章节</h3><p>四天的康沃尔像一段被海盐浸过的插曲：St Ives 的港口、Mount 的潮汐、Mousehole 的小渔村、Minack 的悬崖剧场，以及 Land’s End 夕阳下的尽头。</p><div class="mini-list"><div>🎒 <span>先把行李安放好，再把下午交给 St Ives 的港湾。</span></div><div>🌊 <span>潮汐决定通往 Mount 的方式，也决定那天的节奏。</span></div><div>🚌 <span>通往西端的路不必匆忙，但要给班车留出余裕。</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="section st-ives-film" id="st-ives-film" aria-labelledby="stIvesFilmTitle">
+    <div class="section-head"><div><span class="eyebrow">🎬 St Ives · an illustrated shore</span><h2 id="stIvesFilmTitle">海风把故事写到 St Ives</h2><p>旅途归来后，我把 St Ives 的港湾、白沙、灯塔与月光重新剪成一段旅行 vlog。脚步已经回到日常，海风却还在画面里缓缓回来。</p></div></div>
+    <div class="st-ives-film-shell">
+      <div class="st-ives-film-media">
+        <div class="st-ives-video-frame">
+          <video id="stIvesPlayer" class="st-ives-player" controls playsinline preload="metadata" poster="assets/videos/st-ives-cornwall-anime-poster.jpg" src="assets/videos/st-ives-cornwall-anime-narrated.mp4?v=20260808" aria-label="St Ives 康沃尔动画旅行影像播放器" aria-describedby="stIvesDisclosure stIvesStatus">抱歉，您的浏览器不支持 HTML5 视频播放。</video>
+        </div>
+        <p class="st-ives-film-caption" id="stIvesDisclosure"><strong>旅行归来 · 写给 St Ives 的一封海边长信</strong><span>沿着曾经走过的海岸回望：港口的晨光、白沙上的风、灯塔下渐暗的海，以及旅途结束后仍未散去的心绪。建议戴上耳机，在你愿意停留的时刻播放。</span></p>
+        <p class="st-ives-film-status" id="stIvesStatus" role="status" aria-live="polite">2 分 43 秒 · 旁白与海风都在播放器里，点按播放即可启程。</p>
+      </div>
+      <div class="st-ives-film-copy">
+        <span class="eyebrow">✦ A letter from the coast</span>
+        <h2>有些抵达，离开之后才真正开始。</h2>
+        <p>这段影像从旅途归来之后开始：把曾经看见的海，重新交还给记忆。St Ives 不再只是日程上的一个站名，而是一种被海风、晚光与旁白慢慢唤回的心情。</p>
+        <div class="st-ives-film-meta"><div><strong>02:43</strong><span>一段完整叙事</span></div><div><strong>旅行 vlog</strong><span>写给归途之后的海岸</span></div></div>
+        <ol class="st-ives-film-chapters" aria-label="影像章节">
+          <li><b>01</b><span>抵达港湾：鸟群与晨光替旅程揭幕。</span></li>
+          <li><b>02</b><span>向海而行：白沙、灯塔与两个人的远望。</span></li>
+          <li><b>03</b><span>月光回信：当海岸安静下来，故事仍没有结束。</span></li>
+        </ol>
+        <a class="btn secondary st-ives-film-cta" href="#itinerary">翻到 St Ives 当日 ↓</a>
+      </div>
     </div>
   </section>
 
@@ -1327,7 +1376,67 @@
         blobSources.forEach(source=>URL.revokeObjectURL(source));
       },{once:true});
     }
-    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); initCoastalScreenings(); initDragonJourney(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
+    function initStIvesFilm(){
+      const player=qs('#stIvesPlayer');
+      const status=qs('#stIvesStatus');
+      if(!player||!status)return;
+      const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      const canWarm=()=>!Boolean(connection?.saveData)&&!['slow-2g','2g'].includes(connection?.effectiveType);
+      const sourceUrl=()=>player.currentSrc||player.src;
+      let warmController=null;
+      let warmStarted=false;
+      let preloadedUrl='';
+      let userStarted=false;
+      const usePreloadedSource=()=>{
+        if(!preloadedUrl||!player.paused||player.currentTime>.05||player.currentSrc===preloadedUrl)return;
+        player.src=preloadedUrl;
+        player.preload='auto';
+        player.load();
+      };
+      const warmFilm=async()=>{
+        if(warmStarted||preloadedUrl||!canWarm())return;
+        warmStarted=true;
+        warmController=new AbortController();
+        try{
+          const response=await fetch(sourceUrl(),{cache:'force-cache',signal:warmController.signal});
+          if(!response.ok)throw new Error(`HTTP ${response.status}`);
+          const blob=await response.blob();
+          if(!blob.type.startsWith('video/'))throw new Error('Unexpected media type');
+          preloadedUrl=URL.createObjectURL(blob);
+          usePreloadedSource();
+          if(!userStarted)status.textContent='影像已在后台准备好 · 点按播放，让旁白与海风一起抵达。';
+        }catch(error){
+          if(error.name!=='AbortError'){
+            console.warn('未能后台预加载 St Ives 影像',error);
+            if(!userStarted){player.preload='auto';player.load();}
+          }
+        }finally{
+          warmController=null;
+          warmStarted=false;
+        }
+      };
+      const scheduleWarm=()=>{
+        if(!canWarm()||warmStarted||preloadedUrl)return;
+        const launch=()=>void warmFilm();
+        if('requestIdleCallback' in window)window.requestIdleCallback(launch,{timeout:4000});
+        else window.setTimeout(launch,2500);
+      };
+      player.addEventListener('play',()=>{userStarted=true;warmController?.abort();status.textContent='旁白与海风正在展开 · 这一页暂时只属于 St Ives。';});
+      player.addEventListener('pause',()=>{status.textContent=`已停在 ${formatFilmTime(player.currentTime)} · 点按播放器继续这一封海边长信。`;});
+      player.addEventListener('ended',()=>{status.textContent='影像已经抵达月光里 · 如果愿意，可以再听一遍这封海边长信。';});
+      player.addEventListener('error',()=>{status.textContent='这封海边长信暂时没有靠岸；请稍后重试。';});
+      window.addEventListener('load',scheduleWarm,{once:true});
+      if(document.readyState==='complete')scheduleWarm();
+      connection?.addEventListener?.('change',()=>{if(canWarm())scheduleWarm();else warmController?.abort();});
+      window.addEventListener('pagehide',()=>{warmController?.abort();if(preloadedUrl)URL.revokeObjectURL(preloadedUrl);},{once:true});
+      function formatFilmTime(seconds){
+        if(!Number.isFinite(seconds))return '这一刻';
+        const minutes=Math.floor(seconds/60);
+        const remainder=Math.floor(seconds%60).toString().padStart(2,'0');
+        return `${minutes}:${remainder}`;
+      }
+    }
+    function init(){renderFilters(); renderMaps(); renderDays(); renderChecks(); initRouteMotion(); initCoastalScreenings(); initDragonJourney(); initStIvesFilm(); qs('#menuBtn').onclick=()=>qs('#mobileMenu').classList.toggle('open'); qsa('.mobile-menu a').forEach(a=>a.onclick=()=>qs('#mobileMenu').classList.remove('open')); qs('#lbClose').onclick=closeLightbox; qs('#lbPrev').onclick=()=>moveLightbox(-1); qs('#lbNext').onclick=()=>moveLightbox(1); qs('#lightbox').onclick=e=>{if(e.target.id==='lightbox')closeLightbox()}; qs('#resetChecks').onclick=()=>{localStorage.removeItem('uk-trip-checks');renderChecks()}; qs('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'}); window.addEventListener('keydown',e=>{if(!qs('#lightbox').classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')moveLightbox(-1); if(e.key==='ArrowRight')moveLightbox(1);}); window.addEventListener('scroll',()=>{const sc=scrollY; const h=document.documentElement.scrollHeight-innerHeight; qs('#progress').style.width=(h?sc/h*100:0)+'%'; qs('#toTop').classList.toggle('show',sc>600);});}
     init();
   </script>
 </body>
